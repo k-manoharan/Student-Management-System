@@ -1,0 +1,155 @@
+{
+  "info": {
+    "_postman_id": "a8c9e1b2-4f3d-4a1e-9c2b-1f0d8e7a6b5c",
+    "name": "Meralis Student Management API",
+    "description": "Postman collection for testing the Meralis Student Management System REST API (Node.js, Express, MySQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students?page=1&limit=10&sortBy=created_at&sortOrder=DESC",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" },
+            { "key": "sortBy", "value": "created_at" },
+            { "key": "sortOrder", "value": "DESC" },
+            { "key": "department", "value": "", "disabled": true },
+            { "key": "gender", "value": "", "disabled": true }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/search?q=Aisha",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "search"],
+          "query": [{ "key": "q", "value": "Aisha" }]
+        }
+      }
+    },
+    {
+      "name": "Get Student By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        }
+      }
+    },
+    {
+      "name": "Register Student (Success - 201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Aisha Sharma\",\n  \"email\": \"aisha.sharma@university.edu\",\n  \"phone\": \"+91 98765 43210\",\n  \"gender\": \"Female\",\n  \"date_of_birth\": \"2004-05-14\",\n  \"department\": \"Computer Science\",\n  \"course\": \"B.Tech Computer Science\",\n  \"year_of_study\": 2,\n  \"address\": \"42 MG Road, Bengaluru, Karnataka 560001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "Register Student (Validation Error - 400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"\",\n  \"email\": \"invalid-email\",\n  \"phone\": \"123\",\n  \"gender\": \"Female\",\n  \"date_of_birth\": \"2099-01-01\",\n  \"department\": \"Computer Science\",\n  \"course\": \"B.Tech\",\n  \"year_of_study\": 9,\n  \"address\": \"Hi\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "Register Student (Duplicate Email - 409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Aisha Sharma\",\n  \"email\": \"aisha.sharma@university.edu\",\n  \"phone\": \"+91 98765 43210\",\n  \"gender\": \"Female\",\n  \"date_of_birth\": \"2004-05-14\",\n  \"department\": \"Computer Science\",\n  \"course\": \"B.Tech Computer Science\",\n  \"year_of_study\": 2,\n  \"address\": \"42 MG Road, Bengaluru, Karnataka 560001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        }
+      }
+    },
+    {
+      "name": "Update Student (200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Aisha Sharma\",\n  \"email\": \"aisha.sharma@university.edu\",\n  \"phone\": \"+91 98765 43210\",\n  \"gender\": \"Female\",\n  \"date_of_birth\": \"2004-05-14\",\n  \"department\": \"Information Technology\",\n  \"course\": \"B.Tech Information Technology\",\n  \"year_of_study\": 3,\n  \"address\": \"42 MG Road, Bengaluru, Karnataka 560001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Student (200)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/{{studentId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "{{studentId}}"]
+        }
+      }
+    }
+  ]
+}
