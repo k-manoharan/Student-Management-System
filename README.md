@@ -1,7 +1,7 @@
-# Meralis — Student Management System
+# AcademicEnroll — Student Management System
 
 ## 1. Project Overview
-Meralis is a full-stack Student Management System built with React (Vite), Node.js, Express.js, and MySQL. It is designed to satisfy three internship deliverables:
+AcademicEnroll is a full-stack Student Management System built with React (Vite), Node.js, Express.js, and MySQL. It is designed to satisfy three internship deliverables:
 1. React.js Student Registration and Management Application.
 2. Node.js, Express.js, and MySQL Student Management REST API.
 3. Full Stack Student Management System integrating frontend, backend, and database.
@@ -37,7 +37,7 @@ Run the schema script in your MySQL client or CLI:
 ```bash
 mysql -u root -p < database/schema/01_create_students_table.sql
 ```
-This creates the `meralis_db` database and the `students` table.
+This creates the `AcademicEnroll_db` database and the `students` table.
 
 ## 7. Environment Variable Configuration
 1. **Backend** (`backend/.env` — see `backend/.env.example`):
@@ -49,7 +49,7 @@ This creates the `meralis_db` database and the `students` table.
    DB_PORT=3306
    DB_USER=your_mysql_user
    DB_PASSWORD=your_mysql_password
-   DB_NAME=meralis_db
+   DB_NAME=AcademicEnroll_db
    ```
 2. **Frontend** (`frontend/.env` — see `frontend/.env.example`):
    ```env
@@ -93,7 +93,7 @@ The Express API runs at `http://localhost:5000`.
 | `DELETE` | `/api/students/:id` | Delete a student |
 
 ## 12. Postman Testing Instructions
-1. Open Postman and import `documentation/api/Meralis_Student_Management_API.postman_collection.json`.
+1. Open Postman and import `documentation/api/AcademicEnroll_Student_Management_API.postman_collection.json`.
 2. Ensure the backend server and MySQL are running.
 3. Run the requests in order: **Health Check** → **Register Student (Success - 201)** → **Get All Students** → **Search Students** → **Get Student By ID** → **Update Student** → **Delete Student**.
 4. Test **Validation Error (400)** and **Duplicate Email (409)** cases.
